@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — PCB Hardware Engineer</title>
+
+  <!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  QUICK EDIT GUIDE — search for ✏️ to find every editable spot   ║
+  ║                                                                  ║
+  ║  1. Your name         → search "✏️ YOUR NAME"                   ║
+  ║  2. Job title/tagline → search "✏️ TAGLINE"                     ║
+  ║  3. Experience stats  → search "✏️ STATS"                       ║
+  ║  4. About paragraph   → search "✏️ ABOUT"                       ║
+  ║  5. Timeline entries  → search "✏️ TIMELINE"                    ║
+  ║  6. Skills/tools      → search "✏️ SKILLS"                      ║
+  ║  7. Project cards     → search "✏️ PROJECTS"                    ║
+  ║  8. Contact/email     → search "✏️ CONTACT"                     ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  -->
+
+  <style>
+    /* ─── APPLE FONT STACK ──────────────────────────────────────────
+       SF Pro is a system font on Apple devices; on other platforms it
+       gracefully falls back to Helvetica Neue then sans-serif.
+       This is exactly what apple.com uses.
+    ───────────────────────────────────────────────────────────────── */
+    :root {
+      /* Typography */
+      --font:        -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                     "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono:   "SF Mono", SFMono-Regular, ui-monospace, Menlo, monospace;
+
+      /* Apple Light Palette */
+      --bg:          #ffffff;
+      --bg-alt:      #f5f5f7;   /* Apple's signature off-white section bg */
+      --bg-card:     #ffffff;
+      --border:      #d2d2d7;
+      --text:        #1d1d1f;   /* Apple's near-black */
+      --text-2:      #6e6e73;   /* Apple's secondary grey */
+      --text-3:      #86868b;
+      --accent:      #0071e3;   /* Apple blue */
+      --accent-hover:#0077ed;
+      --tag-bg:      #f5f5f7;
+      --tag-text:    #1d1d1f;
+
+      /* Spacing rhythm */
+      --section-pad: 100px 8vw;
+      --radius-card: 18px;
+      --radius-sm:   10px;
+    }
+
+    /* ─── RESET ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;          /* Apple's base body size */
+      line-height: 1.47059;     /* Apple's line-height ratio */
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── NAV ──────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8vw;
+      height: 52px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .nav__logo {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--text);
+    }
+    .nav__links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: 13px;
+      color: var(--text);
+      opacity: .8;
+      transition: opacity .2s;
+      text-decoration: none;
+    }
+    .nav__links a:hover { opacity: 1; }
+    @media (max-width: 600px) { .nav__links { display: none; } }
+
+    /* ─── HERO ─────────────────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 120px 8vw 80px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle gradient orb — Apple product page style */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -180px; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse at 50% 40%,
+        rgba(0,113,227,.08) 0%,
+        rgba(100,180,255,.05) 40%,
+        transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero__eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: appleIn .7s .05s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    .hero__headline {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.07;
+      color: var(--text);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: appleIn .7s .15s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    .hero__sub {
+      font-size: clamp(17px, 2.2vw, 24px);
+      font-weight: 400;
+      color: var(--text-2);
+      letter-spacing: -.016em;
+      max-width: 640px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      animation: appleIn .7s .25s cubic-bezier(.4,0,.2,1) forwards;
+    }
+
+    /* Hero CTA buttons */
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: appleIn .7s .35s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 17px;
+      font-weight: 400;
+      border-radius: 980px;   /* Apple pill button */
+      padding: 12px 28px;
+      cursor: pointer;
+      border: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn--primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: scale(1.02);
+      box-shadow: 0 4px 20px rgba(0,113,227,.3);
+    }
+    .btn--secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn--secondary:hover {
+      background: rgba(0,113,227,.06);
+      text-decoration: none;
+    }
+
+    /* Hero stats strip */
+    .hero__stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: appleIn .7s .5s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    .stat {
+      flex: 1;
+      max-width: 220px;
+      padding: 40px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat__num {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat__unit {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-2);
+    }
+    .stat__label {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 6px;
+      letter-spacing: -.01em;
+    }
+
+    @keyframes appleIn {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:none; }
+    }
+
+    /* ─── SECTION WRAPPER ─────────────────────────────────────────── */
+    section {
+      padding: var(--section-pad);
+    }
+    section.alt { background: var(--bg-alt); }
+
+    .section__eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section__title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section__sub {
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 600px;
+      margin-bottom: 56px;
+      letter-spacing: -.016em;
+    }
+
+    /* ─── SKILLS BENTO GRID ───────────────────────────────────────── */
+    /* Apple "bento" layout — big card top, smaller below */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: auto;
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: transform .3s cubic-bezier(.4,0,.2,1),
+                  box-shadow .3s cubic-bezier(.4,0,.2,1);
+      cursor: default;
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 48px rgba(0,0,0,.08);
+    }
+    /* Span variants */
+    .bento-card.wide  { grid-column: span 2; }
+    .bento-card.tall  { grid-row: span 2; }
+    .bento-card.full  { grid-column: span 3; }
+
+    .bento-card__icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .bento-card__title {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .bento-card__desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .bento-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 980px;
+      background: rgba(0,0,0,.06);
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+    .tag--blue { background: rgba(0,113,227,.1); color: var(--accent); }
+    @media (max-width: 860px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .bento-card.wide  { grid-column: span 2; }
+      .bento-card.full  { grid-column: span 2; }
+      .bento-card.tall  { grid-row: span 1; }
+    }
+    @media (max-width: 560px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento-card.wide, .bento-card.full { grid-column: span 1; }
+    }
+
+    /* ─── EXPERIENCE TIMELINE ─────────────────────────────────────── */
+    .timeline { max-width: 780px; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0 40px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .tl-item:last-child { border-bottom: 1px solid var(--border); }
+    .tl-left {}
+    .tl-period {
+      font-size: 13px;
+      color: var(--text-3);
+      letter-spacing: -.01em;
+      margin-bottom: 4px;
+    }
+    .tl-type {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 980px;
+      background: rgba(0,113,227,.1);
+      color: var(--accent);
+      margin-top: 8px;
+    }
+    .tl-role {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tl-company {
+      font-size: 15px;
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+    .tl-bullets {
+      list-style: none;
+      padding: 0;
+    }
+    .tl-bullets li {
+      font-size: 15px;
+      color: var(--text-2);
+      padding: 5px 0 5px 20px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .tl-bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 13px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    @media (max-width: 660px) {
+      .tl-item { grid-template-columns: 1fr; gap: 8px 0; }
+    }
+
+    /* ─── TOOLS SECTION ───────────────────────────────────────────── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .tool-item {
+      background: var(--bg-alt);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -.01em;
+      transition: background .2s, transform .2s;
+    }
+    .tool-item:hover {
+      background: #e8e8ed;
+      transform: scale(1.03);
+    }
+    .tool-item__icon { font-size: 22px; margin-bottom: 8px; }
+
+    /* ─── PROJECT CARDS ───────────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,.08);
+    }
+    .project-card__num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 14px;
+    }
+    .project-card__title {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .project-card__desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .project-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    /* ─── ABOUT SPLIT ─────────────────────────────────────────────── */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 17px;
+      color: var(--text-2);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      letter-spacing: -.016em;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    /* Proficiency bars — Apple-style minimal */
+    .prof-list { display: flex; flex-direction: column; gap: 24px; }
+    .prof-item__header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -.01em;
+    }
+    .prof-item__level {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-3);
+    }
+    .prof-bar {
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .prof-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1s cubic-bezier(.4,0,.2,1);
+    }
+    .prof-fill.on { transform: scaleX(1); }
+    @media (max-width: 700px) { .about-split { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ─── CTA BANNER ──────────────────────────────────────────────── */
+    .cta-band {
+      background: var(--text);
+      color: #f5f5f7;
+      text-align: center;
+      padding: 80px 8vw;
+    }
+    .cta-band__title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      margin-bottom: 14px;
+    }
+    .cta-band__sub {
+      font-size: 17px;
+      color: rgba(245,245,247,.6);
+      margin-bottom: 36px;
+      letter-spacing: -.016em;
+    }
+    .btn--white {
+      background: #fff;
+      color: var(--text);
+    }
+    .btn--white:hover {
+      background: #f5f5f7;
+      text-decoration: none;
+      transform: scale(1.02);
+    }
+    .btn--outline-white {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,.4);
+    }
+    .btn--outline-white:hover {
+      background: rgba(255,255,255,.1);
+      text-decoration: none;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 24px 8vw;
+    }
+    .footer__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer__links { display: flex; gap: 24px; }
+    .footer__links a {
+      font-size: 13px;
+      color: var(--text-2);
+      text-decoration: none;
+    }
+    .footer__links a:hover { color: var(--text); }
+    .footer__copy {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 16px;
+    }
+
+    /* ─── REVEAL ON SCROLL ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s cubic-bezier(.4,0,.2,1),
+                  transform .65s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.on { opacity: 1; transform: none; }
+
+    /* Stagger children */
+    .reveal-group > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s cubic-bezier(.4,0,.2,1),
+                  transform .5s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal-group.on > *:nth-child(1) { opacity:1; transform:none; transition-delay:.05s; }
+    .reveal-group.on > *:nth-child(2) { opacity:1; transform:none; transition-delay:.12s; }
+    .reveal-group.on > *:nth-child(3) { opacity:1; transform:none; transition-delay:.19s; }
+    .reveal-group.on > *:nth-child(4) { opacity:1; transform:none; transition-delay:.26s; }
+    .reveal-group.on > *:nth-child(5) { opacity:1; transform:none; transition-delay:.33s; }
+    .reveal-group.on > *:nth-child(6) { opacity:1; transform:none; transition-delay:.40s; }
+    .reveal-group.on > *:nth-child(n+7) { opacity:1; transform:none; transition-delay:.47s; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <!-- ✏️ YOUR NAME — short version for the nav logo -->
+  <span class="nav__logo">Danish Noor</span>
+  <ul class="nav__links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <!-- ✏️ CONTACT — replace with your email -->
+    <li><a href="mailto:danishnoor1997@gmail.com" style="color:var(--accent);">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero">
+  <!-- ✏️ TAGLINE — edit the eyebrow and headline freely -->
+  <p class="hero__eyebrow">PCB Hardware Engineer · ATE Role Number:
+200658403-5556</p>
+
+
+  <h1 class="hero__headline">
+    <!-- ✏️ YOUR NAME — main headline -->
+    Danish Noor
+  </h1>
+  
+  <!-- ✏️ CURRENT ROLE -->
+  <p class="hero__eyebrow">Embedded Electronics Developer</p>
+
+  <!-- 📍 LOCATION -->
+  <p class="hero__location">📍 Hannover, Germany</p>
+  
+  <p class="hero__sub">
+    <!-- ✏️ TAGLINE — one sentence value proposition -->
+    Analog &amp; digital circuit design, Altium PCB layout, DSP integration,
+    and automated ATE validation, from concept to series production.
+  </p>
+
+  <div class="hero__actions">
+    <!-- ✏️ CONTACT — replace href values -->
+    <a href="mailto:danishnoor1997@gmail.com" class="btn btn--primary">Get in touch</a>
+    <a href="https://www.linkedin.com/in/danish-noor-330618187/" class="btn btn--secondary" target="_blank">LinkedIn ↗</a>
+  </div>
+
+  <!-- ✏️ STATS — edit numbers/labels to reflect your actual experience -->
+  <div class="hero__stats">
+    <div class="stat">
+      <div class="stat__num">2.5<span class="stat__unit"> yr</span></div>
+      <div class="stat__label">Total Experience in Germany</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">1<span class="stat__unit"> yr</span></div>
+      <div class="stat__label">Full-Time</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">1.5<span class="stat__unit"> yr</span></div>
+      <div class="stat__label">Working Student + Thesis</div>
+    </div>
+    <!-- ✏️ STATS — add a 4th stat if you like, e.g. number of PCBs designed -->
+    <!-- <div class="stat">
+      <div class="stat__num">X</div>
+      <div class="stat__label">PCBs Designed</div>
+    </div> -->
+  </div>
+</header>
+
+<!-- ══════════════════ SKILLS ══════════════════ -->
+<section id="skills" class="alt">
+  <p class="section__eyebrow reveal">Skills</p>
+  <h2 class="section__title reveal">What I do.</h2>
+  <p class="section__sub reveal">
+    <!-- ✏️ SKILLS — subtitle -->
+    A complete hardware development skill set - from schematic capture to validated production.
+  </p>
+
+  <!-- ✏️ SKILLS — edit each card's title, description, and tags -->
+  <div class="bento reveal-group">
+
+    <div class="bento-card wide">
+      <div class="bento-card__icon">🔌</div>
+      <div class="bento-card__title">EMC-Compliant Circuit Design</div>
+      <div class="bento-card__desc">
+        End-to-end design of analog and digital circuits for high-end audio devices, meeting
+        EMC requirements from the first schematic revision, through prototype, to series
+        production sign-off.
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag tag--blue">Analog</span>
+        <span class="tag tag--blue">Digital</span>
+        <span class="tag">EMC</span>
+        <span class="tag">Audio Hardware</span>
+        <span class="tag">Series Production</span>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-card__icon">🖥️</div>
+      <div class="bento-card__title">PCB Layout</div>
+      <div class="bento-card__desc">
+        Layout specifications and iterative design modification for noise-sensitive circuit
+        sections in Altium Designer.
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag tag--blue">Altium Designer</span>
+        <span class="tag">Signal Integrity</span>
+        <span class="tag">Impedance Control</span>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-card__icon">🎛️</div>
+      <div class="bento-card__title">DSP Implementation</div>
+      <div class="bento-card__desc">
+        Audio DSP algorithm design in Sigma Studio,  EQ, dynamics, and custom signal-chain
+        processing targeting strict THD+N and latency specs.
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag tag--blue">Sigma Studio</span>
+        <span class="tag">DSP</span>
+        <span class="tag">Filters</span>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-card__icon">⚗️</div>
+      <div class="bento-card__title">ATE &amp; Test Automation</div>
+      <div class="bento-card__desc">
+        Prototype build-up, parametric measurement with Audio Precision, and automated
+        Python validation script, turning manual tests into repeatable overnight runs. 
+        Made scripts visually user freindly by creating .bat or .exe files
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag tag--blue">Audio Precision</span>
+        <span class="tag tag--blue">Python</span>
+        <span class="tag">ATE</span>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-card__icon">🔬</div>
+      <div class="bento-card__title">Debug &amp; Fault Analysis</div>
+      <div class="bento-card__desc">
+        Systematic hardware debugging using oscilloscopes, logic analyzers, and probing to
+        find root causes and close defects efficiently.
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag">Oscilloscope</span>
+        <span class="tag">Logic Analyzer</span>
+        <span class="tag">Root-Cause</span>
+      </div>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-card__icon">📋</div>
+      <div class="bento-card__title">Planning &amp; Coordination</div>
+      <div class="bento-card__desc">
+        Managing departmental activities, scheduling, milestone tracking, and
+        cross-functional alignment from prototype through to production phases.
+      </div>
+      <div class="bento-card__tags">
+        <span class="tag">Project Planning</span>
+        <span class="tag">Coordination</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ TOOLS ══════════════════ -->
+<section id="tools">
+  <p class="section__eyebrow reveal">Toolbox</p>
+  <h2 class="section__title reveal">Technologies &amp; Tools.</h2>
+
+  <!-- ✏️ SKILLS — add or remove tool pills as needed -->
+  <div class="tools-grid reveal-group">
+    <div class="tool-item"><div class="tool-item__icon">⚙️</div>Altium Designer</div>
+    <div class="tool-item"><div class="tool-item__icon">🎛️</div>Sigma Studio</div>
+    <div class="tool-item"><div class="tool-item__icon">🎵</div>Audio Precision</div>
+    <div class="tool-item"><div class="tool-item__icon">🐍</div>Python</div>
+    <div class="tool-item"><div class="tool-item__icon">📡</div>Oscilloscope</div>
+    <div class="tool-item"><div class="tool-item__icon">🔍</div>Logic Analyzer</div>
+    <div class="tool-item"><div class="tool-item__icon">⚡</div>LTspice</div>
+    <div class="tool-item"><div class="tool-item__icon">📐</div>MATLAB</div>
+    <div class="tool-item"><div class="tool-item__icon">🧪</div>EMC Testing</div>
+    <div class="tool-item"><div class="tool-item__icon">☁️💠</div>Azure DevOps</div>
+  </div>
+</section>
+
+<!-- ══════════════════ EXPERIENCE ══════════════════ -->
+<section id="experience" class="alt">
+  <p class="section__eyebrow reveal">Experience</p>
+  <h2 class="section__title reveal">Career Timeline.</h2>
+
+  <!-- ✏️ TIMELINE — update each entry with your real info -->
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <!-- ✏️ TIMELINE — dates -->
+        <div class="tl-period">April 2025 — Present</div>
+        <span class="tl-type">Full-Time</span>
+      </div>
+      <div class="tl-right">
+        <!-- ✏️ TIMELINE — role & company -->
+        <div class="tl-role">PCB Hardware Engineer</div>
+        <div class="tl-company">Sennheiser electronic GmbH & Co. KG · Hannover</div>
+        <ul class="tl-bullets">
+          <li>Design and development of EMC-compliant analog and digital circuits for high-end audio devices, from concept to series production.</li>
+          <li>PCB layout specifications and design modification for sensitive circuit sections using Altium Designer.</li>
+          <li>DSP algorithm implementation in Sigma Studio for audio signal processing.</li>
+          <li>Build, test, and validation of prototype circuits using Audio Precision and automated Python scripts.</li>
+          <li>Debugging and fault analysis by probing and using logic analyzers / oscilloscopes.</li>
+          <li>Managing and planning activities in the department.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <!-- ✏️ TIMELINE — dates -->
+        <div class="tl-period">July 2024 — Dec 2024</div>
+        <span class="tl-type">Master Thesis</span>
+      </div>
+      <div class="tl-right">
+        <!-- ✏️ TIMELINE — role & company -->
+        <div class="tl-role">Master Thesis - Embedded System Application Engineer </div>
+        <div class="tl-company">Infineon Technologies AG · Munich</div>
+        <ul class="tl-bullets">
+          <!-- ✏️ TIMELINE — replace with your actual bullet points -->
+          <li>Incorporated and validated a stress test chip for touch applications, integrating ADC and DAC for sensor interfacing.</li>
+          <li>Automated test data analysis using Python scripting and MATLAB, optimizing feature extraction processes.</li>
+          <li>Designed and prototyped mixed-signal systems with PSoC 5LP microcontroller (ARM), employing C programming for system development.</li>
+          <li>Created high-performance PCB designs using Eagle CAD, ensuring robust signal integrity through simulations in LTSPICE.</li>
+          <li>Designed and deployed Python-based GUIs using PyQt5 for real-time serial data visualization and analysis.</li>
+          <li>Experienced in debugging mixed-signal circuits with lab equipment for bench testing and validation.</li>
+          <li>Applied knowledge of switching converters (Buck/Boost) and linear regulators (LDOs) to power supply design.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <!-- ✏️ TIMELINE — dates -->
+        <div class="tl-period">July 2023 — July 2024</div>
+        <span class="tl-type">Working Student</span>
+      </div>
+      <div class="tl-right">
+        <!-- ✏️ TIMELINE — thesis title and university -->
+        <div class="tl-role">Working Student - Embedded System Application Engineer </div>
+        <div class="tl-company">Infineon Technologies AG · Munich</div>
+        <ul class="tl-bullets">
+          <!-- ✏️ TIMELINE — describe your thesis topic and key result -->
+          <li>Conducted validation of gas sensors in automotive Battery Management Systems (BMS), achieving high reliability.</li>
+          <li>Conducted comprehensive reviews of hardware schematics, PCB layouts, and 3D CAD files to ensure alignment with design specifications.</li>
+          <li>Implemented communication protocols (CAN, UART, and SPI) for interfacing.</li>
+          <li>Debugged mixed-signal circuits with lab equipment for bench testing and validation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ✏️ TIMELINE — add more entries by copy-pasting a tl-item block -->
+
+  </div>
+</section>
+
+<!-- ══════════════════ PROJECTS ══════════════════ -->
+<section id="projects">
+  <p class="section__eyebrow reveal">Projects</p>
+  <h2 class="section__title reveal">Selected Work.</h2>
+  <p class="section__sub reveal">
+    <!-- ✏️ PROJECTS — subtitle -->
+    A sample of hardware and ATE projects from prototype to production.
+  </p>
+
+  <!-- ✏️ PROJECTS — replace with 2–4 real projects. Keep or delete cards. -->
+  <div class="projects-grid reveal-group">
+
+    <div class="project-card">
+      <div class="project-card__num">PROJECT 01 · PCB DESIGN</div>
+      <div class="project-card__title">Audio Over IP board</div>
+      <div class="project-card__desc">
+        <!-- ✏️ PROJECTS — describe the project briefly -->
+        Modified audio over IP board with high speed digital interface. Extensively Tested for the bit failure 
+        on the flash and changed the hardware and board design for the production release.
+      </div>
+      <div class="project-card__tags">
+        <span class="tag tag--blue">Altium</span>
+        <span class="tag">6-Layer</span>
+        <span class="tag">EMC</span>
+        <span class="tag">Low-Noise</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card__num">PROJECT 02 · TEST AUTOMATION</div>
+      <div class="project-card__title">Automated Test</div>
+      <div class="project-card__desc">
+        <!-- ✏️ PROJECTS -->
+        Diagnosed power drop issues caused by incorrect sequencing; emulated open-drain GPIO control using an 
+        external Nucleo-F070rb board to validate a stable power-on/off sequence, enabling firmware fixes.
+        Led end-to-end validation with firmware in a climate chamber, developing automated Python scripts to 
+        cycle power and continuously monitor voltage, current, and power over extended test runs.
+      </div>
+      <div class="project-card__tags">
+        <span class="tag tag--blue">Python</span>
+        <span class="tag tag--blue">Audio Precision</span>
+        <span class="tag tag--blue">MCU programming</span>
+        <span class="tag tag--blue">C/C++</span>
+        <span class="tag">ATE</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card__num">PROJECT 03 · DSP</div>
+      <div class="project-card__title">Sigma Studio DSP Limiter Design</div>
+      <div class="project-card__desc">
+        <!-- ✏️ PROJECTS -->
+        Designed and implemented audio limiters for woofer, midrange, and tweeter channels, optimizing dynamic
+        range control and preventing signal clipping to enhance overall sound quality and speaker protection.
+      </div>
+      <div class="project-card__tags">
+        <span class="tag tag--blue">Sigma Studio</span>
+        <span class="tag">ADAU1452</span>
+        <span class="tag">DSP</span>
+        <span class="tag">Filters</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ ABOUT ══════════════════ -->
+<section id="about" class="alt">
+  <p class="section__eyebrow reveal">About</p>
+  <h2 class="section__title reveal">A bit about me.</h2>
+
+  <div class="about-split">
+    <div class="about-text reveal">
+      <!-- ✏️ ABOUT — write 2-3 short personal paragraphs -->
+      <p>
+        I thrive at the intersection of precise analog design and systematic test engineering.
+        Whether I'm designing a circuit or scripting an overnight ATE run, I care
+        about the details that turn a working prototype into a production-ready product.
+      </p>
+      <p>
+        My background spans EMC-compliant circuit design, DSP integration, and validation
+        automation, giving me a full-cycle view of hardware development. I enjoy the creative
+        challenge of the design phase as much as the rigour of qualification and debug.
+      </p>
+      <p>
+        <!-- ✏️ ABOUT — add a personal interest or motivation -->
+        Outside the lab I enjoy sports and other fitness activities, which keeps me thinking creatively
+        and approaching engineering problems from unexpected angles.
+      </p>
+    </div>
+
+    <!-- ✏️ ABOUT — adjust skill labels and bar widths (0 – 1) -->
+    <div class="prof-list reveal">
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>Circuit Design (Analog / Digital)</span>
+          <span class="prof-item__level">Advanced</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".92"></div></div>
+      </div>
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>PCB Layout · Altium</span>
+          <span class="prof-item__level">Advanced</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".88"></div></div>
+      </div>
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>Test Automation · Python</span>
+          <span class="prof-item__level">Solid</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".80"></div></div>
+      </div>
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>DSP · Sigma Studio</span>
+          <span class="prof-item__level">Solid</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".75"></div></div>
+      </div>
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>Debug &amp; Fault Analysis</span>
+          <span class="prof-item__level">Advanced</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".85"></div></div>
+      </div>
+      <div class="prof-item">
+        <div class="prof-item__header">
+          <span>Planning &amp; Coordination</span>
+          <span class="prof-item__level">Good</span>
+        </div>
+        <div class="prof-bar"><div class="prof-fill" data-w=".70"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<div class="cta-band reveal">
+  <h2 class="cta-band__title">Let's build something great.</h2>
+  <!-- ✏️ CONTACT — update the sub-line if you like -->
+  <p class="cta-band__sub">Interested in discussing the PCB Hardware Engineer · ATE position Role Number:
+200658403-5556?</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <!-- ✏️ CONTACT — replace href values -->
+    <a href="mailto:danishnoor1997@gmail.com" class="btn btn--white">Send an email</a>
+    <a href="https://www.linkedin.com/in/danish-noor-330618187/" target="_blank" class="btn btn--outline-white">LinkedIn ↗</a>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer__top">
+    <!-- ✏️ YOUR NAME -->
+    <span style="font-size:14px;font-weight:600;color:var(--text);">Danish Noor</span>
+    <div class="footer__links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <!-- ✏️ CONTACT -->
+      <a href="mailto:danishnoor1997@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/danish-noor-330618187/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <!-- ✏️ YOUR NAME -->
+  <p class="footer__copy">© 2026 Danish Noor · PCB Hardware Engineer · ATE</p>
+</footer>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+  // ── Intersection Observer: reveal + skill bars ──────────────────
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on');
+      // Animate skill bars inside this element
+      e.target.querySelectorAll('.prof-fill').forEach(bar => {
+        bar.style.transform = `scaleX(${bar.dataset.w})`;
+        bar.classList.add('on');
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-group').forEach(el => io.observe(el));
+
+  // ── Smooth active nav link highlight ───────────────────────────
+  const sections = document.querySelectorAll('section[id], header');
+  const navLinks = document.querySelectorAll('.nav__links a');
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.opacity = a.getAttribute('href') === '#' + e.target.id ? '1' : '.8';
+          a.style.fontWeight = a.getAttribute('href') === '#' + e.target.id ? '600' : '400';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>
